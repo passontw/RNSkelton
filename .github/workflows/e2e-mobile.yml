@@ -8,10 +8,27 @@ on:
   workflow_dispatch:
 
 jobs:
+  setup:
+    name: Check project
+    runs-on: ubuntu-latest
+    outputs:
+      has_package: ${{ steps.check.outputs.has_package }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for package.json
+        id: check
+        run: |
+          if [ -f package.json ]; then
+            echo "has_package=true" >> $GITHUB_OUTPUT
+          else
+            echo "has_package=false" >> $GITHUB_OUTPUT
+          fi
+
   e2e-android:
     name: E2E Tests - Android
+    needs: setup
+    if: needs.setup.outputs.has_package == 'true'
     runs-on: ubuntu-latest
-    if: "${{ hashFiles('package.json') != '' }}"
     steps:
       - uses: actions/checkout@v4
 
@@ -86,8 +103,9 @@ jobs:
 
   e2e-ios:
     name: E2E Tests - iOS
+    needs: setup
+    if: needs.setup.outputs.has_package == 'true'
     runs-on: macos-latest
-    if: "${{ hashFiles('package.json') != '' }}"
     steps:
       - uses: actions/checkout@v4
 
