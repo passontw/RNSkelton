@@ -16,7 +16,8 @@ export default function PublicScreen() {
         這是一個公開頁面，所有人都可以訪問。
       </Text>
       
-      <Pressable 
+      <Pressable
+        testID="go-to-login-button"
         style={({ pressed }) => [
           styles.button,
           pressed && styles.buttonPressed

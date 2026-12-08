@@ -26,7 +26,7 @@ export default function Home() {
         />
       }>
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome{user?.name ? `, ${user.name}` : ''}!</ThemedText>
+        <ThemedText testID="home-welcome-title" type="title">Welcome{user?.name ? `, ${user.name}` : ''}!</ThemedText>
         <HelloWave />
       </ThemedView>
 
@@ -40,6 +40,7 @@ export default function Home() {
         )}
 
         <Pressable
+          testID="logout-button"
           style={({ pressed }) => [
             styles.logoutButton,
             pressed && styles.logoutButtonPressed,

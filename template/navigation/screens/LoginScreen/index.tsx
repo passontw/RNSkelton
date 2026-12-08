@@ -36,6 +36,7 @@ export default function LoginScreen() {
         </View>
 
         <TextInput
+          testID="username-input"
           style={styles.input}
           placeholder="使用者名稱"
           value={username}
@@ -46,6 +47,7 @@ export default function LoginScreen() {
         />
 
         <TextInput
+          testID="password-input"
           style={styles.input}
           placeholder="密碼"
           value={password}
@@ -56,12 +58,13 @@ export default function LoginScreen() {
         />
 
         {message ? (
-          <View style={styles.errorContainer}>
+          <View testID="login-error-message" style={styles.errorContainer}>
             <Text style={styles.errorText}>{message}</Text>
           </View>
         ) : null}
 
         <Pressable
+          testID="login-button"
           style={({ pressed }) => [
             styles.button,
             isLoading && styles.buttonDisabled,
