@@ -44,24 +44,73 @@ chmod +x lastest/init_project.sh lastest/add_packages.sh
 
 ### 初始化後的後續步驟
 
+**Step 1 — 更新 `app.json`**
+
+```json
+{
+  "name": "YourApp",
+  "slug": "your-app",
+  "ios": {
+    "bundleIdentifier": "com.yourcompany.yourapp"
+  },
+  "android": {
+    "package": "com.yourcompany.yourapp"
+  }
+}
 ```
-1. 更新 app.json
-   - name、slug
-   - ios.bundleIdentifier（如 com.yourcompany.yourapp）
-   - android.package（如 com.yourcompany.yourapp）
 
-2. 設定 GitHub Secrets（Settings > Secrets and variables > Actions）
-   - EXPO_TOKEN      EAS 認證 token（https://expo.dev/settings/access-tokens）
-   - TEST_USERNAME   E2E 測試帳號
-   - TEST_PASSWORD   E2E 測試密碼
+**Step 2 — 連結 EAS 專案**
 
-3. 設定 GitHub Variables（Settings > Secrets and variables > Actions > Variables）
-   - ANDROID_APP_ID  Android App ID（與 android.package 一致）
-   - IOS_APP_ID      iOS Bundle ID（與 ios.bundleIdentifier 一致）
+```bash
+eas init
+```
 
-4. 替換 src/navigation/store/sagas/authSagas.ts 中的 loginApi 為實際 API 呼叫
+執行後 `app.json` 會自動加入 `extra.eas.projectId`，GitHub Actions 的 EAS Build 才能正確執行。
 
-5. 更新 e2e/mobile/.env.example 並建立 e2e/mobile/.env
+**Step 3 — 填入 `e2e/mobile/.env`**
+
+初始化腳本已自動從 `.env.example` 建立 `.env`，填入實際值：
+
+```
+APP_ID=com.yourcompany.yourapp
+TEST_USERNAME=your_test_account
+TEST_PASSWORD=your_test_password
+```
+
+**Step 4 — 設定 GitHub Secrets**
+
+前往 `Settings > Secrets and variables > Actions`：
+
+| 名稱 | 說明 |
+|------|------|
+| `EXPO_TOKEN` | EAS 認證 token（[取得方式](https://expo.dev/settings/access-tokens)） |
+| `TEST_USERNAME` | E2E 測試帳號（與 `.env` 一致） |
+| `TEST_PASSWORD` | E2E 測試密碼（與 `.env` 一致） |
+
+**Step 5 — 設定 GitHub Variables**
+
+前往 `Settings > Secrets and variables > Actions > Variables`：
+
+| 名稱 | 說明 |
+|------|------|
+| `ANDROID_APP_ID` | Android App ID（與 `android.package` 一致） |
+| `IOS_APP_ID` | iOS Bundle ID（與 `ios.bundleIdentifier` 一致） |
+
+**Step 6 — 替換 mock loginApi**
+
+`src/navigation/store/sagas/authSagas.ts` 中的 `loginApi` 為預留的 mock 實作（帳號 `demo` / 密碼 `password`），需替換為實際 API 呼叫：
+
+```typescript
+// 替換這個 mock 函式
+async function loginApi(credentials: LoginCredentials): Promise<LoginResponse> {
+  const response = await fetch('https://your-api.com/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(credentials),
+  });
+  if (!response.ok) throw new Error('登入失敗');
+  return response.json();
+}
 ```
 
 ### 啟動開發伺服器
