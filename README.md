@@ -37,10 +37,32 @@ chmod +x lastest/init_project.sh lastest/add_packages.sh
 
 1. 以 `npx create-expo-app` 建立 Expo 專案
 2. 複製 `template/` 內的所有模板檔案到 `src/`
-3. 複製 `lastest/tsconfig.json` 與 `lastest/metro.config.js`
+3. 複製 `lastest/tsconfig.json`、`lastest/metro.config.js`、`lastest/eas.json`
 4. 執行 `add_packages.sh` 安裝所有必要套件
 5. 將專案檔案提升到根目錄
-6. 刪除骨架檔案（`lastest/`、`template/`、`README.md`、`docs/`）
+6. 刪除骨架檔案（`lastest/`、`template/`、`README.md`、`docs/`、`CHANGELOG.md`）
+
+### 初始化後的後續步驟
+
+```
+1. 更新 app.json
+   - name、slug
+   - ios.bundleIdentifier（如 com.yourcompany.yourapp）
+   - android.package（如 com.yourcompany.yourapp）
+
+2. 設定 GitHub Secrets（Settings > Secrets and variables > Actions）
+   - EXPO_TOKEN      EAS 認證 token（https://expo.dev/settings/access-tokens）
+   - TEST_USERNAME   E2E 測試帳號
+   - TEST_PASSWORD   E2E 測試密碼
+
+3. 設定 GitHub Variables（Settings > Secrets and variables > Actions > Variables）
+   - ANDROID_APP_ID  Android App ID（與 android.package 一致）
+   - IOS_APP_ID      iOS Bundle ID（與 ios.bundleIdentifier 一致）
+
+4. 替換 src/navigation/store/sagas/authSagas.ts 中的 loginApi 為實際 API 呼叫
+
+5. 更新 e2e/mobile/.env.example 並建立 e2e/mobile/.env
+```
 
 ### 啟動開發伺服器
 
