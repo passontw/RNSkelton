@@ -48,6 +48,9 @@ cp ../lastest/tsconfig.json ./tsconfig.json
 echo "設定 metro.config.js（啟用 unstable_enablePackageExports 支援 color v5 等 ESM-only 套件）"
 cp ../lastest/metro.config.js ./metro.config.js
 
+echo "設定 eas.json（EAS Build 設定，含 E2E build profile）"
+cp ../lastest/eas.json ./eas.json
+
 echo "安裝套件"
 ../lastest/add_packages.sh
 
@@ -60,7 +63,18 @@ mv $PROJ_NAME/* ./ 2>/dev/null || true
 shopt -u dotglob
 
 echo "清理無用檔案和資料夾"
-rm -rf ./$PROJ_NAME ./lastest ./template ./README.md ./docs
+rm -rf ./$PROJ_NAME ./lastest ./template ./README.md ./docs ./CHANGELOG.md
 
 echo "初始化專案 $PROJ_NAME 完成！"
-echo "專案已準備就緒，所有檔案已提升到當前目錄"
+echo ""
+echo "後續步驟："
+echo "  1. 更新 app.json（name、slug、bundleIdentifier、package）"
+echo "  2. 設定 GitHub Secrets："
+echo "       EXPO_TOKEN      - EAS 認證 token（https://expo.dev/settings/access-tokens）"
+echo "       TEST_USERNAME   - E2E 測試帳號"
+echo "       TEST_PASSWORD   - E2E 測試密碼"
+echo "  3. 設定 GitHub Variables："
+echo "       ANDROID_APP_ID  - Android App ID（如 com.yourcompany.app）"
+echo "       IOS_APP_ID      - iOS Bundle ID（如 com.yourcompany.app）"
+echo "  4. 在 src/navigation/store/sagas/authSagas.ts 替換 loginApi 為實際 API 呼叫"
+echo "  5. 更新 e2e/mobile/.env.example 並建立 e2e/mobile/.env"

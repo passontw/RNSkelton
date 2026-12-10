@@ -28,6 +28,7 @@ const errSignIn = (message: string) => ({
   payload: { message },
 });
 
+// TODO: 替換為實際 API 呼叫，E2E 測試帳號由 GitHub Secret TEST_USERNAME / TEST_PASSWORD 注入
 async function loginApi(credentials: LoginCredentials): Promise<LoginResponse> {
   await new Promise(resolve => setTimeout(resolve, 1000));
   if (credentials.username === 'demo' && credentials.password === 'password') {
