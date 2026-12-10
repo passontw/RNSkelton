@@ -65,16 +65,21 @@ shopt -u dotglob
 echo "清理無用檔案和資料夾"
 rm -rf ./$PROJ_NAME ./lastest ./template ./README.md ./docs ./CHANGELOG.md
 
+if [ -f e2e/mobile/.env.example ]; then
+  cp e2e/mobile/.env.example e2e/mobile/.env
+  echo "已建立 e2e/mobile/.env，請填入實際的 APP_ID、TEST_USERNAME、TEST_PASSWORD"
+fi
+
 echo "初始化專案 $PROJ_NAME 完成！"
 echo ""
 echo "後續步驟："
 echo "  1. 更新 app.json（name、slug、bundleIdentifier、package）"
-echo "  2. 設定 GitHub Secrets："
+echo "  2. 填入 e2e/mobile/.env 的測試帳號與 APP_ID"
+echo "  3. 設定 GitHub Secrets："
 echo "       EXPO_TOKEN      - EAS 認證 token（https://expo.dev/settings/access-tokens）"
 echo "       TEST_USERNAME   - E2E 測試帳號"
 echo "       TEST_PASSWORD   - E2E 測試密碼"
-echo "  3. 設定 GitHub Variables："
+echo "  4. 設定 GitHub Variables："
 echo "       ANDROID_APP_ID  - Android App ID（如 com.yourcompany.app）"
 echo "       IOS_APP_ID      - iOS Bundle ID（如 com.yourcompany.app）"
-echo "  4. 在 src/navigation/store/sagas/authSagas.ts 替換 loginApi 為實際 API 呼叫"
-echo "  5. 更新 e2e/mobile/.env.example 並建立 e2e/mobile/.env"
+echo "  5. 在 src/navigation/store/sagas/authSagas.ts 替換 loginApi 為實際 API 呼叫"
